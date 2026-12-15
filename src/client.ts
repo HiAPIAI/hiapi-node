@@ -44,7 +44,7 @@ export interface HiAPIOptions {
  * const client = new HiAPI({ apiKey: "sk-..." }); // or set HIAPI_API_KEY
  * const task = await client.tasks.run({
  *   model: "seedance-2.0",
- *   input: { prompt: "a cyan glass data center", resolution: "1080p" },
+ *   input: { aspect_ratio: "16:9", prompt: "a cyan glass data center", resolution: "1080p" },
  *   onUpdate: (t) => console.log(t.status),
  * });
  * console.log(task.output[0].url);

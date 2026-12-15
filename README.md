@@ -32,7 +32,7 @@ const client = new HiAPI({ apiKey: "sk-..." }); // or set HIAPI_API_KEY
 
 const task = await client.tasks.run({
   model: "seedance-2.0",
-  input: { prompt: "a cyan glass data center entrance", resolution: "1080p" },
+  input: { aspect_ratio: "16:9", prompt: "a cyan glass data center entrance", resolution: "1080p" },
   onUpdate: (t) => console.log("status:", t.status),
 });
 
@@ -61,7 +61,7 @@ bound it with `signal`:
 ```js
 const task = await client.tasks.run({
   model: "seedance-2.0",
-  input: { prompt: "..." },
+  input: { aspect_ratio: "16:9", prompt: "..." },
   signal: AbortSignal.timeout(120_000), // also bounds a hanging onUpdate
   onUpdate: async (t) => {
     await saveTaskState(t); // if this hangs, `signal` is what stops the wait
@@ -84,7 +84,7 @@ fact — see the [Output Storage docs](https://docs.hiapi.ai/storage/).
 ```js
 const created = await client.tasks.create({
   model: "seedance-2.0",
-  input: { prompt: "...", resolution: "720p" },
+  input: { aspect_ratio: "16:9", prompt: "...", resolution: "720p" },
   callback: { url: "https://your-app.com/hiapi/callback", when: "final" },
 });
 console.log(created.taskId);
@@ -128,7 +128,7 @@ request creates a new task):
 ```js
 const created = await client.tasks.create({
   model: "seedance-2.0",
-  input: { prompt: "..." },
+  input: { aspect_ratio: "16:9", prompt: "..." },
   idempotencyKey: "order-8472:video", // a stable key you derive per job
 });
 if (created.idempotentReplay) {
