@@ -106,6 +106,8 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - name: Install npm 11.21.3 for trusted publishing
+        run: npm install --global npm@11.21.3
       # Unconditional and this early specifically so `semver` (a
       # devDependency) is on disk before the very first step that needs it
       # — version validation, right below.
